@@ -855,12 +855,13 @@ impl XCfgSetOptions {
 /// Stream Trim operator for the [`xadd`](StreamCommands::xadd)
 /// and [`xtrim`](StreamCommands::xtrim) commands
 #[derive(Serialize)]
-#[serde(rename_all = "UPPERCASE")]
 #[non_exhaustive]
 pub enum XTrimOperator {
     /// =
+    #[serde(rename = "=")]
     Equal,
     /// ~
+    #[serde(rename = "~")]
     Approximately,
 }
 

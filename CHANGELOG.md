@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format is based on
 Versions up to and including `0.19.3` are documented in the
 [GitHub releases](https://github.com/dahomey-technologies/rustis/releases).
 
+## [Unreleased]
+
+### Fixed
+
+- **`XTrimOperator` is sent as `=` and `~`.** It was sent as `EQUAL` and
+  `APPROXIMATELY`, so an `XADD` or `XTRIM` with an explicit operator failed with
+  `ERR value is not an integer or out of range`.
+
 ## [0.27.3] - 2026-11-14
 
 ### Changed

@@ -2,7 +2,7 @@ use crate::{
     Result,
     commands::{
         ConsumerGroupOptions, StreamCommands, XAddOptions, XCfgSetOptions, XClaimOptions,
-        XNackMode, XNackOptions, XSetIdOptions, XTrimOptions,
+        XNackMode, XNackOptions, XSetIdOptions, XTrimOperator, XTrimOptions,
     },
     tests::TestClient,
 };
@@ -77,6 +77,22 @@ fn xclaim_lastid_args() -> Result<()> {
     );
 
     Ok(())
+}
+
+#[test]
+fn xtrim_operator_args() {
+    let cmd = TestClient
+        .xtrim("key", XTrimOptions::max_len(XTrimOperator::Equal, 1000))
+        .command;
+    assert_eq!("XTRIM key MAXLEN = 1000", &cmd.to_string());
+
+    let cmd = TestClient
+        .xtrim(
+            "key",
+            XTrimOptions::min_id(XTrimOperator::Approximately, "7-3"),
+        )
+        .command;
+    assert_eq!("XTRIM key MINID ~ 7-3", &cmd.to_string());
 }
 
 #[test]
